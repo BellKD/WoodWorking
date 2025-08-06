@@ -1,5 +1,10 @@
 from django.contrib import admin
-from .models import Category, Performance, CategoryImage
+from .models import Category, Performance, CategoryImage, Instructor
+
+
+@admin.register(Instructor)
+class InstructorAdmin(admin.ModelAdmin):
+    list_display = ('name',)
 
 
 class CategoryImageInline(admin.TabularInline):
@@ -10,6 +15,7 @@ class CategoryImageInline(admin.TabularInline):
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ('title',)
+    fields = ('title', 'slug', 'image', 'short_description', 'full_description')
     inlines = [CategoryImageInline]
 
 

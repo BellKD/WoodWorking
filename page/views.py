@@ -1,14 +1,20 @@
-from django.shortcuts import render, redirect
-from .models import Category
+from django.shortcuts import render, get_object_or_404
+from .models import Category, Performance, Instructor
 
 
-def index_view(request):
+def index(request):
     categories = Category.objects.all()
-    return render(request, 'main/index.html', {'categories': categories})
+    performances = Performance.objects.all()
+    instructors = Instructor.objects.all()
+    return render(request, 'page/index.html', {
+        'categories': categories,
+        'performances': performances,
+        'instructors': instructors
+    })
 
 
 def category_detail(request, slug):
-    category = Category.objects.filter(slug=slug).first()
-    if not category:
-        return redirect('index')  # если нет — возвращает на главную
-    return render(request, 'main/detail.html', {'category': category})
+    category = get_object_or_404(Category, slug=slug)
+    return render(request, 'main/page/category_detail.html', {
+        'category': category
+    })

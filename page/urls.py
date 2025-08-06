@@ -2,6 +2,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.index_view, name='index'),
-    path('category/<slug:slug>/', views.category_detail, name='category_detail'),
+    path('', views.index, name='home'),
+    path('course/<slug:slug>/', views.category_detail, name='category_detail'),
 ]

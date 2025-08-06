@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="h1 mb-4">{{ object.title }}</h1>
+
+    <img src="{{ object.image.url }}" alt="{{ object.title }}" class="img-fluid mb-4">
+
+    <ul class="mb-4">
+        <li><strong>Автор:</strong> {{ object.author }}</li>
+        <li><strong>Дата:</strong> {{ object.created_at }}</li>
+    </ul>
+
+    <p style="font-size: 17px; line-height: 1.7;">
+        {{ object.full_description }}
+    </p>
+</div>
+{% endblock %}
