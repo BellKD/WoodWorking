@@ -1,34 +1,59 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ category.title }}{% endblock %}
 
 {% block content %}
-<div class="container py-5" style="font-family: 'Georgia', serif; font-weight: 100;">
-    <h1 class="mb-4">{{ category.title }}</h1>
+<section class="container-fluid px-5 py-5">
+  <!-- Заголовок над колонками -->
+  <div class="row mb-4">
+    <div class="col text-center">
+      <h1 style="font-family: 'Marcellus', serif; font-size: 40px;">
+        {{ category.title }}
+      </h1>
 
-    <div class="row">
-        <!-- Галерея изображений слева -->
-        <div class="col-md-6">
-            {% for img in category.images.all %}
-                {% if img.image %}
-                    <img src="{{ img.image.url }}" alt="{{ category.title }}" class="img-fluid mb-3" style="width: 100%; object-fit: cover; border-radius: 8px;">
-                {% endif %}
-            {% empty %}
-                <p>Изображения отсутствуют</p>
-            {% endfor %}
-        </div>
 
-        <!-- Описание справа -->
-        <div class="col-md-6">
-            <p style="font-size: 17px; line-height: 1.7;">
-                {{ category.full_description|linebreaks }}
-            </p>
-        </div>
+  <!-- Увеличили горизонтальный отступ между колонками за счёт gx-5 -->
+  <br><br><br>
+  <div class="row gx-5 align-items-start">
+    <!-- Левая колонка: галерея изображений -->
+    <div class="col-12 col-md-6 mb-4">
+      {% for img in category.images.all %}
+        {% if img.image %}
+          <img
+            src="{{ img.image.url }}"
+            alt="{{ category.title }}"
+            class="img-fluid mb-4 rounded"
+            style="width:80%; object-fit:cover; max-height:400px;"
+          >
+        {% endif %}
+      {% empty %}
+        <p class="text-muted">Изображения отсутствуют</p>
+      {% endfor %}
     </div>
 
-    <!-- Кнопка регистрации внизу -->
-    <div class="text-center mt-5">
-        <a href="{% url 'users:register' %}" class="btn btn-dark px-5 py-2" style="font-weight: 100;">Register</a>
+    <!-- Правая колонка: описание -->
+    <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
+      <p style="
+          font-family: 'Roboto', sans-serif;
+          font-weight: 100;
+          font-size: 16px;
+          line-height: 1.7;
+          color: #222;
+        ">
+        {{ category.full_description|linebreaks }}
+      </p>
+
+      <!-- Кнопка Записаться по центру -->
+      <div class="d-flex justify-content-center mt-5 w-100">
+        <a href="{% url 'users:register' %}"
+           class="btn btn-dark px-5 py-2"
+           style="font-family: 'Roboto', sans-serif; font-size:16px;">
+          Записаться на курс
+        </a>
+      </div>
     </div>
-</div>
+  </div>
+</section>
+
 {% endblock %}

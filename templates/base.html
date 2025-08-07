@@ -1,76 +1,148 @@
+<!DOCTYPE html>
 {% load static %}
-<html lang="en">
-
+<html lang="ru">
 <head>
-    <title>{% block title %}{% endblock %}</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
 
-    <link rel="apple-touch-icon" href="{% static 'assets/img/apple-icon.png' %}">
-    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/img/favicon.ico' %}">
+  <link rel="apple-touch-icon" href="{% static 'assets/img/apple-icon.png' %}">
+  <link rel="shortcut icon" href="{% static 'assets/img/favicon.ico' %}" type="image/x-icon">
 
-    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/templatemo.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/templatemo.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
-    <style>
-        .header-nav-folder-title-text,
-        .header-nav-folder-item-content {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            font-size: 16px;
-            font-weight: 200;
-            color: #222;
-            letter-spacing: 0.1px;
-        }
-        .nav-link-no-underline {
-            text-decoration: none;
-        }
-    </style>
+  <style>
+    .nav-link-no-underline { text-decoration: none; }
+  </style>
 </head>
 
 <body style="background-color: #f5f3ed;">
 
-<!-- Навигационная панель -->
-<div class="container py-4">
-  <div class="d-flex justify-content-between align-items-center">
-    <div class="d-flex justify-content-center align-items-center w-100" style="gap: 35px;">
-      <a href="#" class="text-dark nav-link-no-underline" style="font-family: 'Helvetica Neue', sans-serif; font-size: 20px;">КУРСЫ</a>
-      <a href="#" class="text-dark nav-link-no-underline" style="font-family: 'Helvetica Neue', sans-serif; font-size: 20px;">FAQ</a>
-      <a href="#" class="text-dark nav-link-no-underline" style="font-family: 'Helvetica Neue', sans-serif; font-size: 20px;">ПЛАННИРОВАНИЕ</a>
-      <a href="#" class="text-dark nav-link-no-underline" style="font-family: 'Helvetica Neue', sans-serif; font-size: 20px;">ИНСТРУМЕНТЫ</a>
+  <!-- Навигация -->
+  <nav class="container-fluid py-4">
+    <div class="row align-items-center">
+
+      <!-- 1) Логотип слева -->
+      <div class="col-auto px-0">
+        <a href="{% url 'home' %}">
+          <img src="{% static 'assets/img/logo1.png' %}"
+               alt="Logo"
+               style="height:150px; width:auto;">
+        </a>
+      </div>
+
+      <!-- 2) Меню по центру -->
+      <div class="col text-center">
+        <a href="#" class="text-dark nav-link-no-underline mx-3" style="font-size:20px;">КУРСЫ</a>
+        <a href="#" class="text-dark nav-link-no-underline mx-3" style="font-size:20px;">FAQ</a>
+        <a href="#" class="text-dark nav-link-no-underline mx-3" style="font-size:20px;">ПЛАНИРОВАНИЕ</a>
+        <a href="#" class="text-dark nav-link-no-underline mx-3" style="font-size:20px;">ИНСТРУМЕНТЫ</a>
+      </div>
+
+      <!-- 3) Иконки справа -->
+      <div class="col-auto px-5">
+        <a href="https://instagram.com" target="_blank" class="text-dark mx-2">
+          <i class="fab fa-instagram" style="font-size:22px;"></i>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="text-dark mx-2">
+          <i class="fab fa-facebook-f" style="font-size:22px;"></i>
+        </a>
+        <a href="{% url 'users:login' %}" class="text-dark mx-2" title="Войти">
+          <i class="bi bi-box-arrow-in-right" style="font-size:22px;"></i>
+        </a>
+      </div>
+
     </div>
-    <div class="d-flex align-items-center" style="gap: 15px;">
-      <a href="https://instagram.com" target="_blank" class="text-dark">
-        <i class="fab fa-instagram" style="font-size: 22px;"></i>
-      </a>
-      <a href="https://facebook.com" target="_blank" class="text-dark">
-        <i class="fab fa-facebook-f" style="font-size: 22px;"></i>
-      </a>
-      <a href="{% url 'users:login' %}" title="Войти" class="text-dark">
-        <i class="bi bi-box-arrow-in-right" style="font-size: 22px;"></i>
-      </a>
+  </nav>
+
+  <!-- Основной контент: изменили только на container-fluid px-0 -->
+  <main class="container-fluid px-0">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Контакты (копия из index.html) -->
+  <br><br><br><br>
+  <section class="container py-5">
+    <div class="row">
+
+      <!-- 1) Адрес -->
+      <div class="col-12 col-md-4 mb-4">
+        <h5 class="fw-normal" style="font-family:'Marcellus',serif;font-size:28px;margin-bottom:20px;">
+          Контакт
+        </h5>
+        <p style="font-family:'Roboto',sans-serif;font-size:16px;line-height:1.7;color:#222;margin-bottom:0.5rem;">
+          Улица Токтогула 2773
+        </p>
+        <p style="font-family:'Roboto',sans-serif;font-size:16px;line-height:1.7;color:#222;margin-bottom:0.5rem;">
+          Бишкек, Кыргызстан
+        </p>
+        <p style="font-family:'Roboto',sans-serif;font-size:16px;line-height:1.7;color:#222;">
+          Бишкеке 709-2136
+        </p>
+      </div>
+
+      <!-- 2) Почта и телефоны -->
+      <div class="col-12 col-md-4 mb-4">
+        <p style="font-family:'Roboto',sans-serif;font-size:16px;line-height:1.7;color:#222;margin-bottom:0.5rem;">
+          <a href="mailto:somakoshaschool@gmail.com" style="color:#222;text-decoration:none;">
+            woodschool@gmail.com
+          </a>
+        </p>
+        <p style="font-family:'Roboto',sans-serif;font-size:16px;line-height:1.7;color:#222;margin-bottom:0.5rem;">
+          +996 772 142 235
+        </p>
+        <p style="font-family:'Roboto',sans-serif;font-size:16px;line-height:1.7;color:#222;">
+          +996 772 543 756
+        </p>
+      </div>
+
+      <!-- 3) Ссылки политики -->
+      <div class="col-12 col-md-4">
+        <ul class="list-unstyled mb-0">
+          <li style="margin-bottom:0.5rem;">
+            <a href="#" style="font-family:'Roboto',sans-serif;font-size:16px;color:#222;text-decoration:none;">
+              Политика конфиденциальности
+            </a>
+          </li>
+          <li style="margin-bottom:0.5rem;">
+            <a href="#" style="font-family:'Roboto',sans-serif;font-size:16px;color:#222;text-decoration:none;">
+              Условия и положения
+            </a>
+          </li>
+          <li style="margin-bottom:0.5rem;">
+            <a href="#" style="font-family:'Roboto',sans-serif;font-size:16px;color:#222;text-decoration:none;">
+              Коммерческое раскрытие
+            </a>
+          </li>
+          <li>
+            <a href="#" style="font-family:'Roboto',sans-serif;font-size:16px;color:#222;text-decoration:none;">
+              Информация
+            </a>
+          </li>
+        </ul>
+      </div>
+
     </div>
-  </div>
-</div>
+  </section>
 
-<br><br><br><br><br>
+  <!-- Footer -->
+  <footer class="container py-5 text-center" style="background-color: transparent;">
+    {% block footer %}
+      <p class="mb-0"></p>
+    {% endblock %}
+  </footer>
 
-{% block content %}
-{% endblock %}
-
-<footer class="bg-dark" id="tempaltemo_footer">
-    <!-- footer content -->
-</footer>
-
-<script src="{% static 'assets/js/jquery-1.11.0.min.js' %}"></script>
-<script src="{% static 'assets/js/jquery-migrate-1.2.1.min.js' %}"></script>
-<script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
-<script src="{% static 'assets/js/templatemo.js' %}"></script>
-<script src="{% static 'assets/js/custom.js' %}"></script>
-
+  <script src="{% static 'assets/js/jquery-1.11.0.min.js' %}"></script>
+  <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/js/templatemo.js' %}"></script>
+  <script src="{% static 'assets/js/custom.js' %}"></script>
 </body>
 </html>

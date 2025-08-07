@@ -2,19 +2,18 @@ from django.db import models
 from django.utils.text import slugify
 from .constanta import NULLABLE
 
-from django.db import models
-from django.utils.text import slugify
-
-
-
-
 
 class Category(models.Model):
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, blank=True, null=True)
     image = models.ImageField(upload_to='categories/')
     short_description = models.TextField(blank=True, null=True)  # описание для главной
-    full_description = models.TextField(blank=True, null=True)   # описание для детальной
+    full_description = models.TextField(blank=True, null=True)  # описание для детальной
+    duration_location = models.CharField(
+        max_length=100,
+        **NULLABLE,
+
+    )
 
     def save(self, force_insert=False, force_update=False):
         if not self.slug:
@@ -23,7 +22,6 @@ class Category(models.Model):
 
     def __str__(self):
         return self.title
-
 
 
 class CategoryImage(models.Model):
