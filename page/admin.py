@@ -12,16 +12,18 @@ class CategoryImageInline(admin.TabularInline):
     extra = 1
 
 
+
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('title',)
-    fields = ('title', 'slug', 'image', 'short_description', 'full_description')
     inlines = [CategoryImageInline]
+    list_display = ('title',)
+    exclude = ('slug',)
 
 
 @admin.register(Performance)
 class PerformanceAdmin(admin.ModelAdmin):
     list_display = ('title',)
+    search_fields = ('title',)
 
 
 @admin.register(CategoryImage)

@@ -3,18 +3,32 @@
 {% block title %}{{ object.title }}{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <h1 class="h1 mb-4">{{ object.title }}</h1>
+<div class="container py-5" style="font-family: 'Georgia', serif; font-weight: 100;">
+    <h1 class="mb-4">{{ object.title }}</h1>
 
-    <img src="{{ object.image.url }}" alt="{{ object.title }}" class="img-fluid mb-4">
+    <div class="row">
+        <!-- Слева: галерея изображений -->
+        <div class="col-md-6">
+            {% for img in object.images.all %}
+                {% if img.image %}
+                    <img src="{{ img.image.url }}" alt="{{ object.title }}" class="img-fluid mb-3" style="width: 100%; object-fit: cover; border-radius: 8px;">
+                {% endif %}
+            {% empty %}
+                <p>Изображения отсутствуют</p>
+            {% endfor %}
+        </div>
 
-    <ul class="mb-4">
-        <li><strong>Автор:</strong> {{ object.author }}</li>
-        <li><strong>Дата:</strong> {{ object.created_at }}</li>
-    </ul>
+        <!-- Справа: описание -->
+        <div class="col-md-6">
+            <p style="font-size: 17px; line-height: 1.7;">
+                {{ object.full_description|linebreaks }}
+            </p>
+        </div>
+    </div>
 
-    <p style="font-size: 17px; line-height: 1.7;">
-        {{ object.full_description }}
-    </p>
+    <!-- Кнопка внизу -->
+    <div class="text-center mt-5">
+        <a href="{% url 'users:register' %}" class="btn btn-dark px-5 py-2" style="font-weight: 100;">Register</a>
+    </div>
 </div>
 {% endblock %}

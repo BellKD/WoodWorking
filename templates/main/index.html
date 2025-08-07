@@ -76,7 +76,7 @@
                 <div class="mx-auto text-center d-flex flex-column justify-content-between" style="max-width: 380px; width: 100%;">
 
                     <!-- Фото -->
-                    <a href="{% url 'category_detail' category.slug %}">
+                    <a href="{% url 'category_detail' category.pk %}">
                         <img src="{{ category.image.url }}"
                              style="width: 100%; height: 350px; object-fit: cover; border: 0px solid #ddd;"
                              class="img-fluid mb-3 rounded">
@@ -95,7 +95,7 @@
                     <!-- Кнопка -->
                     <br><br><br>
                     <div class="mt-auto">
-                        <a href="{% url 'category_detail' category.slug %}"
+                        <a href="{% url 'category_detail' category.pk %}"
                            class="btn btn-dark"
                            style="padding: 20px 50px; font-size: 18px;">
                             Подробности
@@ -107,6 +107,7 @@
     </div>
 </section>
 <!-- End Курсы -->
+
 
 
 
